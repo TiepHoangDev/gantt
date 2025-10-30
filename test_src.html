@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Test Frappe Gantt - Hot Reload</title>
+    </head>
+    <body>
+        <div class="container">
+            <div class="gantt-container" id="gantt"></div>
+        </div>
+
+        <script type="module">
+            import Gantt from './src/index.js';
+            import './src/styles/gantt.css';
+            
+            window.Gantt = Gantt;
+            const today = new Date();
+            const daysSince = (dx) => {
+                const date = new Date(today);
+                date.setDate(date.getDate() + dx);
+                return date;
+            };
+
+            const tasks = [
+                {
+                    id: 'Task 1',
+                    name: 'Task 1 - Design',
+                    start: daysSince(-3),
+                    end: daysSince(2),
+                    progress: 50,
+                },
+                {
+                    id: 'Task 2',
+                    name: 'Task 2 - Development',
+                    start: daysSince(2),
+                    end: daysSince(8),
+                    progress: 30,
+                    dependencies: 'Task 3',
+                },
+                {
+                    id: 'Task 3',
+                    name: 'Task 3 - Testing',
+                    start: daysSince(5),
+                    end: daysSince(10),
+                    progress: 10,
+                    dependencies: 'Task 2',
+                },
+                {
+                    id: 'Task 4',
+                    name: 'Task 4 - Deployment',
+                    start: daysSince(10),
+                    end: daysSince(12),
+                    progress: 0,
+                    // dependencies: 'Task 2',
+                },
+            ];
+
+            let gantt = new Gantt('#gantt', tasks, {
+                view_mode: 'Day',
+                container_height: 700,
+                on_click: function (task) {
+                    console.log('Task clicked:', task);
+                },
+                on_date_change: function (task, start, end) {
+                    console.log('Date changed:', task, start, end);
+                },
+                on_progress_change: function (task, progress) {
+                    console.log('Progress changed:', task, progress);
+                },
+                on_view_change: function (mode) {
+                    console.log('View mode changed:', mode);
+                },
+            });
+
+            console.log('Gantt chart initialized successfully!');
+        </script>
+    </body>
+</html>

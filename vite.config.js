@@ -2,6 +2,7 @@ import { resolve } from 'path';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+    root: '.',
     build: {
         lib: {
             entry: resolve(__dirname, 'src/index.js'),
@@ -17,5 +18,10 @@ export default defineConfig({
         },
     },
     output: { interop: 'auto' },
-    server: { watch: { include: ['dist/*', 'src/*'] } }
+    server: { 
+        open: '/test_src.html',
+        watch: { 
+            include: ['src/**/*', 'test_src.html']
+        }
+    }
 });
